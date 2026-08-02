@@ -1,0 +1,13 @@
+<div class="app-shell">
+  <app-sidebar [open]="sidebarOpen()"></app-sidebar>
+
+  <div class="sidebar-overlay" *ngIf="sidebarOpen()" (click)="closeSidebar()"></div>
+
+  <div class="app-main">
+    <app-navbar (menuToggle)="toggleSidebar()"></app-navbar>
+
+    <main class="app-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

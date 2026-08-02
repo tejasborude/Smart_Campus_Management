@@ -1,0 +1,66 @@
+<div class="page-header">
+  <div>
+    <h2 class="mb-1">Courses</h2>
+    <p class="text-muted mb-0">All courses offered</p>
+  </div>
+  <button type="button" class="btn-add"><i class="bi bi-plus-lg"></i> Add Course</button>
+</div>
+
+<div class="table-card">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0" [class.is-empty]="pagedCourses().length === 0">
+      <thead>
+        <tr>
+          <th>Sr No.</th>
+          <th>Course</th>
+          <th>Code</th>
+          <th>Department</th>
+          <th>Duration</th>
+          <th>Seats</th>
+          <th>Fees</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let course of pagedCourses(); let i = index">
+          <td>{{ (currentPage() - 1) * pageSize + i + 1 }}</td>
+          <td class="person-name">{{ course.coursename }}</td>
+          <td>{{ course.code }}</td>
+          <td><span class="pill pill-dept">{{ course.department }}</span></td>
+          <td><span class="pill pill-course">{{ course.duration }}</span></td>
+          <td>{{ course.seats }}</td>
+          <td><span class="pill pill-year">{{ course.fees }}</span></td>
+          <td>
+            <div class="table-actions">
+              <button type="button" class="icon-btn icon-btn-edit"><i class="bi bi-pencil"></i></button>
+              <button type="button" class="icon-btn icon-btn-delete"><i class="bi bi-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+        <tr class="no-data-row" *ngIf="pagedCourses().length === 0">
+          <td colspan="8" class="no-data-cell">
+            <div class="no-data-content">
+              <i class="bi bi-clipboard-x"></i>
+              <span>No data found</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-pagination">
+    <div class="pagination-controls">
+      <button type="button" class="page-btn" (click)="prevPage()" [disabled]="currentPage() === 1">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <button type="button" class="page-btn" *ngFor="let p of visiblePages()" [class.active]="p === currentPage()"
+        (click)="goToPage(p)">{{ p }}</button>
+
+      <button type="button" class="page-btn" (click)="nextPage()" [disabled]="currentPage() === totalPages()">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>

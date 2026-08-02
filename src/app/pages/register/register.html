@@ -1,0 +1,63 @@
+<div class="auth-wrapper">
+  <div class="auth-content">
+    <div class="auth-brand">
+      <div class="auth-brand-content">
+        <div class="auth-logo">
+          <i class="bi bi-mortarboard-fill"></i>
+          <span>Smart Campus MS</span>
+        </div>
+
+        <h1>Manage your entire campus in one place</h1>
+        <p>Create an account to get started with students, teachers, courses, classes and library records.</p>
+
+        <ul class="auth-feature-list">
+          <li><i class="bi bi-people-fill"></i> Students &amp; Teachers directory</li>
+          <li><i class="bi bi-journal-bookmark-fill"></i> Courses &amp; Classes scheduling</li>
+          <li><i class="bi bi-book-half"></i> Library catalogue</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="auth-form-panel">
+      <div class="auth-card">
+        <h3 class="mb-1">Create account</h3>
+        <p class="text-muted mb-4">Sign up to get started</p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <div class="input-icon-group">
+              <i class="bi bi-person"></i>
+              <input type="text" class="form-control" placeholder="Full name" formControlName="name"
+                [class.is-invalid]="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <div class="input-icon-group">
+              <i class="bi bi-envelope"></i>
+              <input type="email" class="form-control" placeholder="you@example.com" formControlName="email"
+                [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Password</label>
+            <div class="input-icon-group">
+              <i class="bi bi-lock"></i>
+              <input [type]="showPassword ? 'text' : 'password'" class="form-control" placeholder="Password" formControlName="password"
+                [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+              <i class="bi toggle-icon" [class.bi-eye]="!showPassword" [class.bi-eye-slash]="showPassword"
+                (click)="showPassword = !showPassword"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-auth" [disabled]="registerForm.invalid">Register</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a routerLink="/login">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div>

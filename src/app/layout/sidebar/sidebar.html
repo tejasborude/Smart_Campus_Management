@@ -1,0 +1,43 @@
+<aside class="sidebar" [class.show]="open">
+  <div class="sidebar-brand">
+    <i class="bi bi-mortarboard-fill"></i>
+    <span>Smart Campus MS</span>
+  </div>
+
+  <!-- <nav class="sidebar-nav">
+    <a *ngFor="let item of menulist()" [routerLink]="item.path" routerLinkActive="active" class="nav-item">
+      <i [class]="item.icon"></i>
+      <span>{{ item.name }}</span>
+    </a>
+  </nav> -->
+
+  <nav class="sidebar-nav">
+    <a routerLink="/students" routerLinkActive="active" class="nav-item">
+      <i class="bi bi-person"></i>
+      <span>Student</span>
+    </a>
+    <a routerLink="/teachers" routerLinkActive="active" class="nav-item">
+      <i class="bi bi-person-badge-fill"></i>
+      <span>Teachers</span>
+    </a>
+    <a routerLink="/courses" routerLinkActive="active" class="nav-item">
+      <i class="bi bi-journal-bookmark-fill"></i>
+      <span>Courses</span>
+    </a>
+    <a routerLink="/classes" routerLinkActive="active" class="nav-item">
+      <i class="bi bi-calendar2-week-fill"></i>
+      <span>Classes</span>
+    </a>
+    <a routerLink="/library" routerLinkActive="active" class="nav-item">
+      <i class="bi bi-book-half"></i>
+      <span>Library</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button type="button" class="nav-item nav-item-logout" (click)="logout()">
+      <i class="bi bi-box-arrow-right"></i>
+      <span>Logout</span>
+    </button>
+  </div>
+</aside>
